@@ -143,7 +143,7 @@ class ProfilesScreen(ModalScreen[None]):
             yield DataTable(id="list", cursor_type="row")
             with Grid(id="form"):
                 yield Input(placeholder="Name, e.g. GPU server", id="name")
-                yield Select([(hardware.KIND_LABELS[k], k) for k in hardware.KINDS], value=hardware.NVIDIA, allow_blank=False, id="kind")
+                yield Select([(hardware.KIND_LABELS[k], k) for k in hardware.KINDS], value=hardware.GPU, allow_blank=False, id="kind")
                 yield Input(placeholder="System RAM (GB)", id="ram", type="number")
                 yield Input(placeholder="VRAM, all GPUs (GB)", id="gpu", type="number")
             with Horizontal(id="buttons"):
@@ -190,7 +190,7 @@ class ProfilesScreen(ModalScreen[None]):
         if not name or name in taken:
             self.notify("Give the profile a new, unique name.", severity="error")
             return
-        if ram <= 0 or (kind == hardware.NVIDIA and gpu <= 0):
+        if ram <= 0 or (kind == hardware.GPU and gpu <= 0):
             self.notify("Enter the machine's memory in GB.", severity="error")
             return
         self.cfg.profiles.append(Profile(name, kind, ram, gpu))

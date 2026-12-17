@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .hardware import APPLE, CPU, GB, NVIDIA, Profile
+from .hardware import APPLE, CPU, GB, GPU, Profile
 from .hub import GGUF, MLX, SAFETENSORS, Variant
 
 FITS = "fits"
@@ -44,7 +44,7 @@ def assess(v: Variant, p: Profile) -> Fit:
             return Fit(TIGHT, need, f"Over the default GPU limit; raise it: sudo sysctl iogpu.wired_limit_mb={mb}")
         return Fit(NO, need, "Needs more memory than this machine has")
 
-    if p.kind == NVIDIA:
+    if p.kind == GPU:
         if need <= room:
             return Fit(FITS, need, "Fits in VRAM")
         if v.format == GGUF and need <= room + p.ram_gb * 0.7:

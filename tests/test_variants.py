@@ -1,5 +1,7 @@
+from pathlib import Path
+
 from huggingsafe import fit
-from huggingsafe.hardware import APPLE, CPU, GB, NVIDIA, Profile
+from huggingsafe.hardware import APPLE, CPU, GB, GPU, Profile
 from huggingsafe.hub import GGUF, MLX, SAFETENSORS, RepoFile, folder_variant, gguf_variants
 
 
@@ -75,7 +77,7 @@ def test_folder_variant_names_mlx_bits():
 
 MAC64 = Profile("mac", APPLE, 64)
 MAC16 = Profile("mac16", APPLE, 16)
-RTX24 = Profile("rtx", NVIDIA, 64, 24)
+RTX24 = Profile("rtx", GPU, 64, 24)
 CPU32 = Profile("cpu", CPU, 32)
 
 
@@ -103,3 +105,16 @@ def test_recommend_largest_quant_that_fits():
     assert fit.recommend(vs, RTX24).name == "UD-Q4_K_M"
     assert fit.recommend(vs, CPU32).name == "UD-Q4_K_M"  # nothing fits outright: Q4_K_M middle ground
     assert fit.recommend(vs, Profile("tiny", APPLE, 8)) is None
+
+
+def test_share_mounted(tmp_path, monkeypatch):
+    from huggingsafe import config
+
+    mounts = {Path("/"), Path("/mnt/nas")}
+    monkeypatch.setattr(config.os.path, "ismount", lambda p: Path(p) in mounts)
+    monkeypatch.setattr(config.Path, "resolve", lambda self: self)
+    assert config.share_mounted(Path("/mnt/nas/models"))
+    assert config.share_mounted(Path("/mnt/nas"))
+    assert not config.share_mounted(Path("/mnt/usb"))  # empty mount point left behind
+    assert not config.share_mounted(Path("/mnt/usb/models"))
+    assert config.share_mounted(tmp_path)  # outside mount roots, existing is enough

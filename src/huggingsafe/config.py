@@ -15,6 +15,9 @@ def config_path() -> Path:
     return Path(base) / "huggingsafe" / "config.json"
 
 
+MOUNT_ROOTS = (Path("/Volumes"), Path("/run/media"), Path("/media"), Path("/mnt"))
+
+
 @dataclass
 class Destination:
     name: str
@@ -22,7 +25,23 @@ class Destination:
 
     @property
     def available(self) -> bool:
-        return Path(self.path).expanduser().is_dir()
+        path = Path(self.path).expanduser()
+        return path.is_dir() and share_mounted(path)
+
+
+def share_mounted(path: Path) -> bool:
+    """False for a folder under a mount root, like /mnt/nas, that sits on the root filesystem.
+
+    Linux keeps a mount point as an empty local folder while the share is unmounted, so existing is not enough.
+    """
+    path = path.resolve()
+    root = next((r for r in MOUNT_ROOTS if path.is_relative_to(r) and path != r), None)
+    if root is None:
+        return True
+    mount = path
+    while not os.path.ismount(mount):
+        mount = mount.parent
+    return mount.is_relative_to(root) and mount != root
 
 
 @dataclass
