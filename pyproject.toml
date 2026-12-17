@@ -1,0 +1,26 @@
+[project]
+name = "huggingsafe"
+version = "0.1.0"
+description = "Find open-weight models that fit your hardware and download the right files locally or to a NAS"
+readme = "README.md"
+authors = [
+    { name = "Jack Keller", email = "81735+jackkeller@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "httpx>=0.29.0",
+    "huggingface-hub>=2.8.0",
+    "textual>=8.2.8",
+]
+
+[project.scripts]
+huggingsafe = "huggingsafe:main"
+
+[build-system]
+requires = ["uv_build>=0.12.1,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
