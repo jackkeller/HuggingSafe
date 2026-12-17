@@ -1,0 +1,101 @@
+#bar {
+    height: 3;
+}
+#search {
+    width: 1fr;
+}
+#format {
+    width: 20;
+}
+#profile, #dest {
+    width: 28;
+}
+#status {
+    height: 1;
+    padding: 0 1;
+    color: $text-muted;
+}
+#main {
+    height: 1fr;
+}
+#results {
+    width: 1fr;
+    border: round $primary-darken-2;
+}
+#results:focus-within, #variants:focus-within {
+    border: round $accent;
+}
+#detail {
+    width: 1fr;
+}
+#repo-info {
+    height: auto;
+    padding: 0 1;
+}
+#variants {
+    height: 1fr;
+    border: round $primary-darken-2;
+}
+#variant-note {
+    height: auto;
+    min-height: 2;
+    padding: 0 1;
+}
+#downloads {
+    height: auto;
+    max-height: 8;
+    padding: 0 1;
+    border-top: solid $primary-darken-2;
+}
+
+ModalScreen {
+    align: center middle;
+}
+#dialog {
+    width: 100;
+    max-width: 95%;
+    height: auto;
+    max-height: 90%;
+    padding: 1 2;
+    border: thick $accent;
+    background: $surface;
+}
+#dialog > Static {
+    margin-bottom: 1;
+}
+#dialog #files {
+    margin-bottom: 1;
+    color: $text-muted;
+}
+#dialog DataTable {
+    height: auto;
+    max-height: 12;
+    margin-bottom: 1;
+}
+#form {
+    height: auto;
+    grid-size: 2;
+    grid-gutter: 0 1;
+}
+#form Input {
+    width: 1fr;
+}
+#buttons {
+    height: auto;
+    margin-top: 1;
+}
+#buttons Button {
+    margin-right: 1;
+}
+#ollama-row, #ollama-form {
+    height: auto;
+}
+#ollama-row Checkbox {
+    width: auto;
+}
+#ollama-row Input, #ollama-form Input {
+    width: 1fr;
+}
+#ollama-heading {
+    margin-top: 1;
+}
